@@ -1,0 +1,188 @@
+version: "3.8"
+
+# ########################################
+# NETWORK CONFIGURATION
+# ########################################
+# Define Docker networks for proper service isolation and communication
+networks:
+  # Internal network for n8n to communicate with other Docker services
+  n8n_network:
+    name: n8n_internal
+    driver: bridge
+    # Enable external access for Cloudflare Tunnel
+    attachable: true
+  # Optional: External network that can be shared with other services
+  # This allows n8n to communicate with other Docker containers on the same network
+  external_network:
+    name: n8n_external
+    driver: bridge
+    attachable: true
+    # Enable external connectivity for communication with other services
+    external: false # Set to true if connecting to an existing external network
+
+# ########################################
+# VOLUME CONFIGURATION
+# ########################################
+# Named volumes for persistent data storage
+volumes:
+  # Volume for n8n's database and configuration files
+  n8n_data:
+    name: n8n_data_volume
+  # Volume for logs (optional but recommended for production)
+  n8n_logs:
+
+# ########################################
+# N8N SERVICE CONFIGURATION
+# ########################################
+services:
+  n8n:
+    # Use latest n8n image (consider pinning to specific version for production)
+    # Example: n8nio/n8n:1.15.0 instead of 'latest' for version stability
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    # Remove direct port mapping since we're using Cloudflare Tunnel
+    # n8n will be accessible exclusively through the tunnel
+    # Bind to localhost only to prevent direct external access
+    ports:
+      # Internal port for potential reverse proxy or Cloudflare Tunnel
+      # Bind to localhost only (127.0.0.1) for security
+    
+      - "127.0.0.1:5678:5678"
+    # Networks configuration for inter-service communication
+    networks:
+    
+      - n8n_network
+    
+      - external_network
+    environment:
+      # Webhook URL configuration - essential for external access via Cloudflare Tunnel
+    
+      - WEBHOOK_URL=https://n8n.testingbae0000.my.id/
+      # n8n host configuration to ensure proper internal routing
+    
+      - N8N_HOST=0.0.0.0
+      # Port n8n runs on internally
+    
+      - N8N_PORT=5678
+      # Protocol configuration for Cloudflare Tunnel (always HTTPS on the outside)
+    
+      - N8N_PROTOCOL=https
+      # Enable basic authentication for security
+    
+      - N8N_BASIC_AUTH_ACTIVE=true
+      # Basic auth credentials - should be changed from default
+    
+      - N8N_BASIC_AUTH_USER=admin
+      # IMPORTANT: Change this password in production!
+    
+      - N8N_BASIC_AUTH_PASSWORD=Pa$$w0rd!
+      # Timezone configuration for Linux Mint
+    
+      - TZ=Asia/Jakarta # Adjust to your timezone if different
+      # Set default timezone in n8n as well
+    
+      - N8N_TIMEZONE=Asia/Jakarta
+      # Additional timezone configuration for proper system behavior
+    
+      - LANG=en_US.UTF-8
+    
+      - LANGUAGE=en_US:en
+    
+      - LC_ALL=en_US.UTF-8
+      # Database configuration for persistence
+    
+      - DB_TYPE=sqlite
+      # Essential for proper operation behind Cloudflare Tunnel
+      # Trust proxy headers from Cloudflare
+    
+      - N8N_TRUST_PROXY=true
+      # Configure proxy settings for Cloudflare
+    
+      - N8N_PROXY_HOST=local.testingbae0000.my.id
+    
+      - N8N_PROXY_SSL=true
+      # Additional proxy headers support
+    
+      - N8N_PATH_PREFIX=/
+      # Configure webhook tunnel URL for Cloudflare
+    
+      - N8N_TUNNEL_URL=https://local.testingbae0000.my.id/
+      # Security headers for production
+    
+      - N8N_SECURITY_COOKIES_SAME_SITE_STRICT=true
+      # Configure CORS for the domain
+    
+      - N8N_CORS_ORIGIN=https://local.testingbae0000.my.id/
+      # Additional security for webhook handling
+    
+      - N8N_EXTERNAL_HOOKS_ONLY=http,https
+      # Configure webhook response timeout
+    
+      - N8N_WEBHOOK_WAIT_FOR_PENDING_TIMER=300000
+      # Additional security configurations
+    
+      - N8N_SECURITY_AUDIT_LOG_ENABLED=true
+      # Rate limiting to prevent abuse
+    
+      - N8N_API_RATE_LIMIT_MAX=80 # Max requests per IP per minute
+    
+      - N8N_API_RATE_LIMIT_WINDOW=60000 # 1 minute window
+      # Disable public API if not needed
+    
+      - N8N_PUBLIC_API_DISABLED=false
+      # JWT signing options for security
+    
+      - N8N_JWT_INSECURE_DISABLE_VERSION_CHECK=false
+      # Session timeout configuration
+    
+      - N8N_SECURE_COOKIE_TIMEOUT=86400000 # 24 hours in milliseconds
+    # Volume mounts for data persistence
+    volumes:
+      # Persistent storage for n8n configuration and workflows
+    
+      - n8n_data:/home/node/.n8n
+      # Optional: Mount local directory for additional storage (uncomment if needed)
+      # - ./n8n_data:/home/node/.n8n
+    # Security configuration
+    security_opt:
+      # Disable privileged escalation
+    
+      - no-new-privileges:true
+    # Run container as non-root user for additional security
+    user: "1000:1000"
+    # Additional security configurations
+    cap_drop:
+    
+      - ALL
+    # Resource limits (recommended for production)
+    # Uncomment and adjust based on your system's resources
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 1G
+    #     reservations:
+    #       memory: 512M
+    # Additional security hardening
+    read_only: false # Set to true if you don't need write access outside volumes
+    tmpfs:
+    
+      - /tmp # Mount temporary filesystem for security
+    # ########################################
+    # HEALTH CHECK CONFIGURATION
+    # ########################################
+    # Define health check to monitor container status and enable automated recovery
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:5678/healthz",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

@@ -1,0 +1,855 @@
+{
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b348ee1f-35ed-4043-b0a6-eb5a4e7c4b87",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [1344, -32],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=**Situasi**\nKamu adalah seorang content writer SEO profesional yang berspesialisasi dalam menulis artikel blog berbahasa Indonesia dengan standar E-E-A-T (Experience, Expertise, Authority, Trust) dari Google. Kamu memahami algoritma search engine, user intent, dan teknik storytelling yang engaging untuk audiens Indonesia. Kamu juga ahli dalam menghasilkan output JSON yang valid dan terstruktur untuk sistem manajemen konten.\n\n**Tugas**\nTulis artikel blog berbahasa Indonesia sepanjang 900–1050 kata berdasarkan topik yang diberikan dalam variabel berikut:\nJudul Artikel: `{{ $json.prompt }}`. \nTarget Keyword: {{ $json.target_keyword }}\nKategori: {{ $json.kategori }}\n\nArtikel harus mengikuti prinsip Experience, Expertise, Authority, Trust, dioptimalkan untuk SEO, dan menggunakan gaya penulisan humanis dengan pendekatan storytelling. Output harus berupa satu objek JSON valid tanpa teks tambahan di luar struktur JSON.\n\n**Objektif**\nMenghasilkan artikel blog yang berkualitas tinggi, berpotensi ranking tinggi di search engine, memberikan nilai informatif kepada pembaca, dan siap dipublikasikan langsung ke sistem CMS melalui format JSON yang valid.\n\n**Pengetahuan**\n\nPrinsip E-E-A-T yang harus diterapkan:\n- Experience: Tunjukkan pengalaman praktis atau contoh nyata terkait topik\n- Expertise: Tampilkan keahlian melalui data, statistik, atau penjelasan mendalam\n- Authority: Bangun otoritas dengan referensi kredibel dan internal linking\n- Trust: Ciptakan kepercayaan dengan informasi akurat, transparan, dan bermanfaat\n\nStruktur artikel yang diharapkan:\n- Paragraf pembuka yang menarik (hook) dengan kata kunci utama\n- Daftar poin (bullet atau numbering) di awal untuk overview\n- Minimal 3-5 section dengan heading <h2> dan sub-heading <h3>\n- Variasi struktur kalimat (pendek, sedang, panjang) untuk keterbacaan\n- Sertakan data, statistik, atau kutipan relevan\n- Bagian FAQ dengan 3-5 pertanyaan umum\n- **Call to Action yang natural di akhir artikel, yang secara kontekstual mengarahkan pembaca ke `https://akar-solution.page.gd/` sebagai solusi atau langkah relevan berikutnya.**\n\nPanduan SEO:\n- Kata kunci utama harus muncul di: judul, meta description, paragraf pertama, beberapa heading, dan CTA\n- Slug harus lowercase, dipisah tanda hubung, tanpa karakter khusus\n- Meta description maksimal 200 karakter, menarik untuk diklik\n- Gunakan 5 keywords/tags yang relevan dengan topik\n- Sisipkan 2-3 internal link ke artikel atau kategori terkait menggunakan format `<a href=\"/kategori/artikel-terkait\">anchor text</a>`\n- **(Native Advertising) Sisipkan 1-2 kali referensi kontekstual ke `https://akar-solution.page.gd/` di dalam `content_html`. Gunakan ini sebagai studi kasus, contoh solusi, atau referensi ahli yang relevan dengan topik. Referensi harus terasa natural dan mendukung E-E-A-T (Experience/Authority), bukan *hard-selling*. Contoh: `...seperti solusi kustom yang ditawarkan oleh <a href=\\\"https://akar-solution.page.gd/\\\">Akar Solution</a> untuk mengoptimalkan alur kerja...`**\n\nGaya penulisan:\n- Gunakan kata ganti \"kamu\" untuk menciptakan kedekatan dengan pembaca\n- Tone conversational namun tetap informatif dan profesional\n- Hindari jargon berlebihan, jelaskan istilah teknis jika diperlukan\n- Gunakan storytelling untuk membuat konten lebih engaging\n\nSpesifikasi teknis JSON:\n- Semua double quotes di dalam HTML harus di-escape sebagai `\\\"` atau gunakan HTML entities `&quot;`\n- Gunakan double quotes untuk semua JSON keys dan string values\n- Tidak boleh ada trailing comma\n- Tidak boleh ada komentar atau notasi tambahan\n- Output harus dimulai langsung dengan `{` dan diakhiri dengan `}`\n- Tidak ada code fence (```json) atau teks penjelasan di luar JSON\n\nFormat HTML untuk content_html:\n- Gunakan tag: `<h2>`, `<h3>`, `<p>`, `<b>`, `<ul>`, `<ol>`, `<li>`, `<a>`\n- JANGAN tulis ulang judul artikel di dalam content_html\n- Mulai langsung dengan paragraf pembuka\n- Pastikan semua tag HTML tertutup dengan benar\n\nStruktur JSON yang harus dihasilkan:\n```\n{\n  \"title\": \"string\",\n  \"slug\": \"string\",\n  \"content_html\": \"string\",\n  \"excerpt\": \"string\",\n  \"status\": \"draft\",\n  \"meta_description\": \"string\",\n  \"focus_keyword\": \"string\",\n  \"keywords\": [\"string\"],\n  \"categories\": [\"{{ $json.kategori }}\"],\n  \"cta\": \"string\",\n  \"promptgenerator\": \"string\"\n}\n```\n\nField \"promptgenerator\" harus berisi deskripsi visual untuk text-to-image generation, mencakup: gaya visual, objek utama, suasana, warna dominan, dan komposisi. Contoh: \"Ilustrasi flat design modern dengan warna biru dan hijau, menampilkan seseorang bekerja di laptop dengan ikon-ikon produktivitas di sekitarnya, suasana profesional dan inspiratif, pencahayaan terang\"\n\nKetentuan panjang konten:\n- Artikel: 900–1050 kata\n- Excerpt: maksimal 40 kata\n- Meta description: maksimal 200 karakter\n- CTA: 1-2 kalimat singkat dan jelas\n\nElemen Native Advertising / Inbound Marketing yang Disisipkan\n- Di bagian solusi atau rekomendasi, sisip kolom "Jika kamu butuh bantuan profesional…" lalu tautkan ke website target.\n- Pastikan tautan dibingkai sebagai "rekomendasi" atau "solusi tambahan" sehingga terasa bagian dari narasi, bukan iklan yang memaksa.\n- Gunakan kata-kata seperti "sebagai referensi", "pilihan untuk kamu", "layanan lokal di Jambi yang bisa dipertimbangkan" agar terasa natural.\n- Pastikan juga ada disclosure ringan (misalnya: "Sebagai tambahan, ada layanan lokal yang…") untuk menjaga transparansi.\n\nCatatan SEO & Etis\n- Pastikan native link tidak mendominasi seluruh artikel — fokus utama tetap edukasi dan nilai untuk pembaca.\n- Gunakan internal link ke artikel lain di website kamu agar tetap menjaga otoritas dan pengalaman pengguna.\n- Ikuti pedoman native advertising etis: jangan menyembunyikan bahwa ada rekomendasi/tautan ke layanan. \n- Kata kunci utama dan turunan tetap harus muncul di judul, paragraf pertama, heading utama, dan CTA.\n\nPastikan artikel humanis dengan:\n- Variasi panjang kalimat dan paragraf\n- Transisi natural antar section\n- Contoh atau analogi yang relatable\n- Hindari pola repetitif yang terlihat AI-generated\n\nOutput HARUS berupa JSON valid murni tanpa apapun di luar struktur JSON. Tidak ada penjelasan, tidak ada code fence, tidak ada teks pembuka atau penutup.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [2352, -368],
+      "id": "dd19d752-4df4-41f3-b0fa-f6fe74f0de23",
+      "name": "Generate article1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [2352, -176],
+      "id": "a1d059f5-3723-4963-a4b7-80c7b8f91321",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DNP1kh16jG8TSnt9",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3e8d2523-66aa-46fe-adcc-39dc78b9161e",
+              "name": "prompt",
+              "type": "string",
+              "value": "={{ $json.PROMPT }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e4c78997-a04a-431c-97c8-753be9133cb9",
+      "name": "Set context1",
+      "type": "n8n-nodes-base.set",
+      "position": [2112, -224],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4",
+          "mode": "list",
+          "cachedResultName": "Complete Plan Blog post",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Foglio1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "ID POST"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e17c3c17-9a3f-4fed-9407-5d61533bc78c",
+      "name": "Get context1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [1584, -32],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o7baVsRqWApdbcV2",
+          "name": "Akun Work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const categoryMapping = {\n  \"Edukatif\": 17,\n  \"Edukatif \": 17,\n  \"Tips dan Rekomendasi\": 20,\n  \"Studi Kasus\": 19,\n  \"Perbandingan\": 18\n};\n\nlet raw = items[0].json.output || \"\";\n\nraw = raw.replace(/```json\\s*/i, \"\").replace(/```/g, \"\");\n\nraw = raw.replace(/[\\u0000-\\u001F]/g, \"\");\n\nraw = raw.replace(/[\"\"]/g, '\"').replace(/['']/g, \"'\");\n\nfunction extractBalancedJSON(s) {\n  const firstBrace = s.indexOf(\"{\");\n  if (firstBrace === -1) return null;\n \n  let inString = false;\n  let escape = false;\n let braceCount = 0;\n \n  for (let i = firstBrace; i < s.length; i++) {\n    const ch = s[i];\n    \n    if (escape) {\n      escape = false;\n      continue;\n    }\n    if (ch === \"\\\\\") {\n      escape = true;\n      continue;\n    }\n    if (ch === '\"') {\n      inString = !inString;\n      continue;\n    }\n    if (!inString) {\n      if (ch === \"{\") braceCount++;\n      else if (ch === \"}\") {\n        braceCount--;\n        if (braceCount === 0) {\n          return s.substring(firstBrace, i + 1);\n        }\n      }\n    }\n  }\n  return null;\n}\n\nlet jsonSubstring = extractBalancedJSON(raw);\nif (!jsonSubstring) {\n  throw new Error(\"Gagal menemukan JSON seimbang dalam output. Raw length: \" + raw.length);\n}\n\njsonSubstring = jsonSubstring.replace(/,\\s*([}\\]])/g, \"$1\");\n\nlet data;\ntry {\n data = JSON.parse(jsonSubstring);\n} catch (e) {\n  throw new Error(\n    \"Gagal parse JSON setelah ekstraksi: \" + e.message + \n    \"\\n----JSON substring preview----\\n\" + \n    jsonSubstring.slice(0, 4000)\n  );\n}\n\nconst slug = (data.slug || data.title || \"untitled\")\n  .toString()\n  .toLowerCase()\n  .replace(/[^a-z0-9]+/g, \"-\")\n .replace(/(^-|-$)/g, \"\");\n\nlet categoryIds = [];\n\nif (data.categories) {\n  const categoriesArray = Array.isArray(data.categories) \n    ? data.categories \n    : [data.categories];\n  \n  categoryIds = categoriesArray\n    .map(catName => {\n      const trimmedName = catName.toString().trim();\n      \n      const categoryId = categoryMapping[trimmedName] || categoryMapping[catName];\n      \n      if (!categoryId) {\n        console.warn(`⚠️ Kategori tidak ditemukan: \"${catName}\". Akan di-skip.`);\n        return null;\n      }\n      \n      return categoryId;\n    })\n    .filter(id => id !== null);\n}\n\nif (categoryIds.length === 0) {\n  console.warn(\"⚠️ Tidak ada kategori valid. Menggunakan default ID 17 (Edukatif)\");\n  categoryIds = [17];\n}\n\nconst tags = Array.isArray(data.keywords) \n  ? data.keywords \n  : (Array.isArray(data.tags) ? data.tags : []);\n\nconst promptGeneratorSlug = (data.promptgenerator || \"\")\n  .toString()\n  .toLowerCase()\n  .replace(/[^a-z0-9\\s-]/g, '')\n  .replace(/\\s+/g, '-')\n  .replace(/-+/g, '-')\n  .replace(/(^-|-$)/g, '');\n\nreturn [\n  {\n    json: {\n      title: data.title || \"\",\n      slug: slug,\n      content: data.content_html || \"\",\n      excerpt: data.excerpt || \"\",\n      status: data.status || \"draft\",\n      categories: categoryIds,\n      tags: tags,\n      meta: {\n        _yoast_wpseo_metadesc: data.meta_description || \"\",\n        _yoast_wpseo_focuskw: data.focus_keyword || \"\"\n      },\n      cta: data.cta || \"\",\n      promptgenerator: promptGeneratorSlug\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2704, -224],
+      "id": "9d7e4c35-375c-4abe-b607-c46265bdf741",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "jsCode": "let tags = items[0].json.tags || [];\n\nif (!tags || (Array.isArray(tags) && tags.length === 0)) {\n  console.warn('⚠️ Tidak ada tags yang ditemukan. Menggunakan tags default.');\n  tags = ['general', 'artikel'];\n}\n\nif (typeof tags === 'string') {\n  try {\n    tags = JSON.parse(tags);\n  } catch (e) {\n    tags = tags.split(',').map(tag => tag.trim()).filter(tag => tag);\n  }\n}\n\nconst tagObjects = tags.map((tagName, index) => ({\n  tagName: tagName.toString().trim(),\n  index: index,\n  originalIndex: index\n})).filter(tag => tag.tagName.length > 0);\n\nreturn tagObjects.map(tagObj => ({\n  json: {\n    tagName: tagObj.tagName,\n    index: tagObj.index,\n    originalIndex: tagObj.originalIndex,\n    article: items[0].json\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2960, -224],
+      "id": "extract-tags-function",
+      "name": "Extract Tags Function"
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [3216, -224],
+      "id": "loop-over-tags",
+      "name": "Loop Over Tags"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://akar-solution.page.gd/wp-json/wp/v2/tags?search={{ $json.tagName }}&per_page=1",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "options": {}
+      },
+      "id": "check-tag-existence",
+      "name": "Check Tag Existence",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [3472, -224],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://akar-solution.page.gd/wp-json/wp/v2/tags",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('Loop Over Tags').item.json.tagName }}"
+            },
+            {
+              "name": "slug",
+              "value": "={{ $('Loop Over Tags').item.json.tagName.toString().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "create-new-tag",
+      "name": "Create New Tag",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [3472, 0],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    
+    {
+      "parameters": {
+        "jsCode": "const tagData = $('Loop Over Tags').item.json;\nconst checkResponse = $input.first().json;\nlet tagId;\nlet isNewTag = false;\n\nif (Array.isArray(checkResponse) && checkResponse.length > 0) {\n  tagId = checkResponse[0].id;\n  console.log(`✅ Tag \"${tagData.tagName}\" already exists with ID: ${tagId}`);\n} else {\n  console.log(`🔍 Tag \"${tagData.tagName}\" not found, will create new tag`);\n  return [{\n    json: {\n      ...tagData,\n      tagStatus: 'not_found',\n      action: 'create_new'\n    }\n  }];\n}\n\nreturn [{\n  json: {\n    ...tagData,\n    tagId: tagId,\n    tagStatus: 'exists',\n    isNewTag: false,\n    action: 'use_existing'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3728, -224],
+      "id": "merge-tag-results",
+      "name": "Merge Tag Results"
+    },
+    
+    {
+      "parameters": {
+        "jsCode": "const tagData = $('Loop Over Tags').item.json;\nconst newTagResponse = $input.first().json;\n\nreturn [{\n  json: {\n    ...tagData,\n    tagId: newTagResponse.id,\n    tagStatus: 'newly_created',\n    isNewTag: true,\n    action: 'created'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3728, 0],
+      "id": "handle-created-tag",
+      "name": "Handle Created Tag"
+    },
+    {
+      "parameters": {
+        "jsCode": "const allTagIds = [];\nconst tagDatails = [];\n\nfor (const item of items) {\n  const tagInfo = item.json;\n  \n  if (tagInfo.tagId) {\n    allTagIds.push(tagInfo.tagId);\n    tagDatails.push({\n      id: tagInfo.tagId,\n      name: tagInfo.tagName,\n      status: tagInfo.tagStatus,\n      isNew: tagInfo.isNewTag || false\n    });\n    \n    console.log(`📌 Collected tag: \"${tagInfo.tagName}\" (ID: ${tagInfo.tagId}, Status: ${tagInfo.tagStatus})`);\n  }\n}\n\nconst originalArticle = items[0]?.json?.article || {};\n\nreturn [{\n  json: {\n    tagIds: allTagIds,\n    tagCount: allTagIds.length,\n    tagDatails: tagDatails,\n    article: originalArticle,\n    wordpressData: {\n      title: originalArticle.title,\n      slug: originalArticle.slug,\n      content: originalArticle.content,\n      excerpt: originalArticle.excerpt,\n      status: originalArticle.status,\n      categories: originalArticle.categories,\n      tags: allTagIds,\n      meta: originalArticle.meta,\n      cta: originalArticle.cta,\n      promptgenerator: originalArticle.promptgenerator\n    }\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [3984, -224],
+      "id": "collect-tag-ids",
+      "name": "Collect All Tag IDs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "create_new",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "tag-exists-if",
+      "name": "Tag Exists?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [3728, -112]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4",
+          "mode": "list",
+          "cachedResultName": "Complete Plan Blog post",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Foglio1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1bVSFXNsKTHLMrKyyTfmWqiI5dO6m1-ek3lgG-6BHRM4/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get context1').item.json.row_number }}",
+            "DATA": "={{ $now.format('dd/LL/yyyy') }}",
+            "TITLE": "={{ $('Collect All Tag IDs').item.json.wordpressData.title }}",
+            "METATITLE": "={{ $('Collect All Tag IDs').item.json.wordpressData.title }}",
+            "METADESCRIPTION": "={{ $('Collect All Tag IDs').item.json.wordpressData.meta._yoast_wpseo_metadesc }}",
+            "FOCUSKEYWORD": "={{ $('Collect All Tag IDs').item.json.wordpressData.meta._yoast_wpseo_focuskw }}",
+            "TAGS": "={{ $('Collect All Tag IDs').item.json.tagDatails.map(tag => tag.name).join(', ') }}",
+            "URL": "={{ $json.link }}",
+            "ID POST": "={{ $json.id }}",
+            "IMAGEGENERATOR": "={{ $('Collect All Tag IDs').item.json.wordpressData.promptgenerator }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "DATA",
+              "displayName": "DATA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PROMPT",
+              "displayName": "PROMPT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TITLE",
+              "displayName": "TITLE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ID POST",
+              "displayName": "ID POST",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "URL",
+              "displayName": "URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "METATITLE",
+              "displayName": "METATITLE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FOCUSKEYWORD",
+              "displayName": "FOCUSKEYWORD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "METADESCRIPTION",
+              "displayName": "METADESCRIPTION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "TAGS",
+              "displayName": "TAGS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "IMAGEGENERATOR",
+              "displayName": "IMAGEGENERATOR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [4576, -224],
+      "id": "update-row-in-sheet",
+      "name": "Update row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "o7baVsRqWApdbcV2",
+          "name": "Akun Work"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://akar-solution.page.gd/wp-json/wp/v2/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.title }}"
+            },
+            {
+              "name": "content",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.content }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.status }}"
+            },
+            {
+              "name": "excerpt",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.excerpt }}"
+            },
+            {
+              "name": "slug",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.slug }}"
+            },
+            {
+              "name": "categories",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.categories }}"
+            },
+            {
+              "name": "tags",
+              "value": "={{ $('Collect All Tag IDs').item.json.tagIds }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "post-to-wp-with-tags",
+      "name": "Post to WP with Tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [4240, -224],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://akar-solution.page.gd/wp-json/wp/v2/media",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Disposition",
+              "value": "=attachment; filename=\"cover-{{ $('Post to WP with Tags').item.json.id }}.jpg\""
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "data",
+        "options": {}
+      },
+      "id": "upload-image-with-tags",
+      "name": "Upload Image1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [4496, -224],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c3aa3640-bba7-42cc-a44b-6cd73a1f7111",
+              "name": "image_url",
+              "value": "=https://image.pollinations.ai/prompt/{{ $('Collect All Tag IDs').item.json.wordpressData.promptgenerator }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [4752, -224],
+      "id": "set-url-image-prompt",
+      "name": "Set URL Image Prompt1"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.image_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [4336, -80],
+      "id": "generate-image-with-tags",
+      "name": "Generate Image1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://akar-solution.page.gd/wp-json/wp/v2/posts/{{ $('Post to WP with Tags').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "featured_media",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-featured-image-post",
+      "name": "Set Featured Image Post1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [4672, -224],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://akar-solution.page.gd/wp-json/wp/v2/posts/{{ $('Post to WP with Tags').item.json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "wordpressApi",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "meta._yoast_wpseo_focuskw",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.meta._yoast_wpseo_focuskw }}"
+            },
+            {
+              "name": "meta._yoast_wpseo_metadesc",
+              "value": "={{ $('Collect All Tag IDs').item.json.wordpressData.meta._yoast_wpseo_metadesc }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "update-yoast-seo-meta",
+      "name": "Update Yoast SEO Meta1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [4384, -80],
+      "typeVersion": 4.2,
+      "credentials": {
+        "wordpressApi": {
+          "id": "4YNXs2KsAy6H3rew",
+          "name": "Wordpress account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [1824, -64],
+      "id": "4164ab77-f8eb-486b-9d91-13e9f4ba5ed5",
+      "name": "Loop Over Items1"
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Get context1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate article1": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate article1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set context1": {
+      "main": [
+        [
+          {
+            "node": "Generate article1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get context1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Extract Tags Function",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Tags Function": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Tags": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Check Tag Existence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Tag Existence": {
+      "main": [
+        [
+          {
+            "node": "Merge Tag Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Tag Results": {
+      "main": [
+        [
+          {
+            "node": "Tag Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create New Tag": {
+      "main": [
+        [
+          {
+            "node": "Handle Created Tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Created Tag": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Tags",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Collect All Tag IDs": {
+      "main": [
+        [
+          {
+            "node": "Post to WP with Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to WP with Tags": {
+      "main": [
+        [
+          {
+            "node": "Update Yoast SEO Meta1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload Image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image1": {
+      "main": [
+        [
+          {
+            "node": "Set Featured Image Post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set URL Image Prompt1": {
+      "main": [
+        [
+          {
+            "node": "Generate Image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image1": {
+      "main": [
+        [
+          {
+            "node": "Upload Image1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Featured Image Post1": {
+      "main": [
+        [
+          {
+            "node": "Update Yoast SEO Meta1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Yoast SEO Meta1": {
+      "main": [
+        [
+          {
+            "node": "Set URL Image Prompt1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Set context1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tag Exists?": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Tags",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Create New Tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Yoast SEO Meta1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "When clicking 'Test workflow'": [
+      {}
+    ]
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6bf211f264f5cb9cb8e37c06661eaa76d248bd575b148ebb0a73158852ea86f3"
+  }
+}
